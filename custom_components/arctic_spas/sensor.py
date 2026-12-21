@@ -194,6 +194,22 @@ SENSORS: tuple[ArcticSpaSensorDescription, ...] = (
         capabilities_check=lambda caps: caps.has_heater_states,
     ),
     ArcticSpaSensorDescription(
+        key="ph_level",
+        name="SpaBoy pH Level (raw)",
+        state_class=SensorStateClass.MEASUREMENT,
+        icon="mdi:flask-round-bottom",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        capabilities_check=lambda caps: caps.spaboy,
+    ),
+    ArcticSpaSensorDescription(
+        key="ph_shots",
+        name="SpaBoy pH Shots",
+        state_class=SensorStateClass.MEASUREMENT,
+        icon="mdi:counter",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        capabilities_check=lambda caps: caps.spaboy,
+    ),
+    ArcticSpaSensorDescription(
         key="wifi_ssid",
         name="Wi-Fi SSID",
         icon="mdi:wifi",

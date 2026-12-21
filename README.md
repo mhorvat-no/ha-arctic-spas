@@ -15,7 +15,7 @@ A HACS-compatible Home Assistant integration for [Arctic Spas](https://www.arcti
 |---|---|---|
 | **Climate** | Water temperature control | Set target temp; current temp display |
 | **Binary Sensor** | Connected, Problem, Exhaust fan, Economy mode, Ozone generator | Problem = any active error code (diagnostic) |
-| **Sensor** | Water temp, setpoint, pH, ORP (chlorine), filter status, heater state, power consumption, error codes | pH and ORP appear when the spa reports them |
+| **Sensor** | Water temp, setpoint, pH, ORP (chlorine), filter status, heater state, power consumption, error codes, SpaBoy pH diagnostics | pH and ORP appear when the spa reports them |
 | **Switch** | Lights, Filter suspension, Pumps 2–5, Blowers 1–2, SDS, YESS, Fogger | Optional hardware only shown if present |
 | **Select** | Pump 1 speed, SpaBoy CL range | off / low / high |
 | **Button** | Filter boost, SpaBoy boost, Easy Mode | |
