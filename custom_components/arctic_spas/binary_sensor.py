@@ -38,6 +38,8 @@ async def async_setup_entry(
         entities.append(ArcticSpaOnzenPumpSensor(coordinator, entry))
     if caps.has_rfid:
         entities.append(ArcticSpaRfidSensor(coordinator, entry))
+    if caps.has_ozone:
+        entities.append(ArcticSpaOzoneSensor(coordinator, entry))
     if caps.has_peak_settings:
         entities.append(ArcticSpaPeakModeSensor(coordinator, entry))
 
@@ -187,6 +189,24 @@ class ArcticSpaRfidSensor(CoordinatorEntity[ArcticSpaCoordinator], BinarySensorE
     @property
     def is_on(self) -> bool:
         return bool((self.coordinator.data or {}).get("rfid_communicating"))
+
+
+class ArcticSpaOzoneSensor(CoordinatorEntity[ArcticSpaCoordinator], BinarySensorEntity):
+    """On when the ozone generator is active."""
+
+    _attr_has_entity_name = True
+    _attr_name = "Ozone Generator"
+    _attr_icon = "mdi:molecule"
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, coordinator: ArcticSpaCoordinator, entry: ConfigEntry) -> None:
+        super().__init__(coordinator)
+        self._attr_unique_id = f"{entry.entry_id}_ozone"
+        self._attr_device_info = device_info(entry, coordinator.capabilities)
+
+    @property
+    def is_on(self) -> bool:
+        return bool((self.coordinator.data or {}).get("ozone"))
 
 
 class ArcticSpaPeakModeSensor(CoordinatorEntity[ArcticSpaCoordinator], BinarySensorEntity):

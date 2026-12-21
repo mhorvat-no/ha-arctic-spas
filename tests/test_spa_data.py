@@ -164,12 +164,13 @@ def test_normalise_native_live_blower_normalised():
 
 
 def test_normalise_native_live_boolean_fields():
-    result = normalise_native_live({"Econ": 1, "AllOn": 1, "Fogger": 1, "SDS": 1, "Yess": 1})
+    result = normalise_native_live({"Econ": 1, "AllOn": 1, "Fogger": 1, "SDS": 1, "Yess": 1, "Oz": 1})
     assert result["economy"] is True
     assert result["easymode"] is True
     assert result["fogger"] is True
     assert result["sds"] is True
     assert result["yess"] is True
+    assert result["ozone"] is True
 
 
 # ── normalise_native_sett ────────────────────────────────────────────────────
@@ -242,12 +243,13 @@ def test_normalise_native_error_unlabeled_index_skipped():
 
 
 def test_resolve_native_capabilities_basic():
-    settings = {"cfgP2": True, "cfgP3": True, "cfgSB": True, "cfgEx": True}
+    settings = {"cfgP2": True, "cfgP3": True, "cfgSB": True, "cfgEx": True, "cfgOzP1": True}
     caps = resolve_native_capabilities(settings)
     assert caps.pump2 is True
     assert caps.pump3 is True
     assert caps.spaboy is True
     assert caps.has_exhaust is True
+    assert caps.has_ozone is True
     assert caps.has_easymode is False
     assert caps.has_filter_suspension is False
 

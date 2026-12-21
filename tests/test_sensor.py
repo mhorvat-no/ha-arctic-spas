@@ -84,3 +84,10 @@ async def test_configured_spaboy_before_first_reading(hass, enable_custom_integr
     assert hass.states.get("sensor.tub_spa_chlorine_level").state == "unknown"
     assert hass.states.get("select.tub_cl_range") is not None
     assert hass.states.get("button.tub_spaboy_boost") is not None
+
+
+async def test_ozone_binary_sensor_from_live_and_settings(hass, enable_custom_integrations):
+    await _setup_spa(hass, {"cfgOzP1": True}, {"Oz": 1})
+    ozone = hass.states.get("binary_sensor.tub_ozone_generator")
+    assert ozone is not None
+    assert ozone.state == "on"
