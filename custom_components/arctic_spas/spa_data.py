@@ -7,7 +7,7 @@ in this module are shared by both clients.
 
 Canonical state dict key reference:
   temperatureF, setpointF, pump1-5, blower1-2, lights, easymode, filter_status,
-  filter_on, power_w, current_adc, heater1_state, heater2_state, exhaust,
+  filter_on, power_w, current_adc, heater1_state, heater2_state, exhaust, ozone,
   heater_outlet_temp_f, economy, fogger, sds, yess, ph, orp, ph_status,
   orp_status, filtration_frequency, filtration_duration, spaboy_orp_high,
   spaboy_orp_low, spaboy_ph_high, spaboy_ph_low, errors, connected,
@@ -51,6 +51,7 @@ NATIVE_LIVE_KEY_MAP: dict[str, str] = {
     "Fogger": "fogger",
     "SDS": "sds",
     "Yess": "yess",
+    "Oz": "ozone",
 }
 
 PUMP_STATUS_MAP: dict[int, str] = {0: "off", 1: "low", 2: "high"}
@@ -118,7 +119,7 @@ def normalise_native_live(payload: dict[str, Any]) -> dict[str, Any]:
         elif canonical_key in ("heater1_state", "heater2_state"):
             if isinstance(value, int):
                 value = HEATER_STATUS_MAP.get(value, "idle")
-        elif canonical_key in ("lights", "easymode", "economy", "exhaust", "fogger", "sds", "yess"):
+        elif canonical_key in ("lights", "easymode", "economy", "exhaust", "fogger", "sds", "yess", "ozone"):
             value = bool(value)
         elif canonical_key in ("blower1", "blower2"):
             value = int(bool(value))
@@ -218,6 +219,7 @@ class SpaCapabilities:
     has_errors: bool = True
     has_network_info: bool = False
     has_rfid: bool = False
+    has_ozone: bool = False
     has_peak_settings: bool = False
     model: str | None = None
     firmware_lpc: str | None = None
@@ -264,6 +266,7 @@ def resolve_native_capabilities(
         has_errors=True,
         has_network_info=False,
         has_rfid=bool(settings.get("cfgRFID", False)),
+        has_ozone=bool(settings.get("cfgOzP1", False) or settings.get("cfgOzP2", False)),
         has_peak_settings=False,
         firmware_lpc=str(settings.get("LPCFWVer")) if settings.get("LPCFWVer") else None,
         firmware_yocto=str(settings.get("YOCFWVer")) if settings.get("YOCFWVer") else None,
