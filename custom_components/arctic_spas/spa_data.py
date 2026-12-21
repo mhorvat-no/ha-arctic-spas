@@ -9,7 +9,7 @@ Canonical state dict key reference:
   temperatureF, setpointF, pump1-5, blower1-2, lights, easymode, filter_status,
   filter_on, power_w, current_adc, heater1_state, heater2_state, exhaust, ozone,
   heater_outlet_temp_f, economy, fogger, sds, yess, ph, orp, ph_status,
-  orp_status, filtration_frequency, filtration_duration, spaboy_orp_high,
+  orp_status, ph_level, ph_shots, filtration_frequency, filtration_duration, spaboy_orp_high,
   spaboy_orp_low, spaboy_ph_high, spaboy_ph_low, errors, connected,
   data_timestamp
 """
@@ -52,6 +52,8 @@ NATIVE_LIVE_KEY_MAP: dict[str, str] = {
     "SDS": "sds",
     "Yess": "yess",
     "Oz": "ozone",
+    "ph_level": "ph_level",
+    "ph_shots": "ph_shots",
 }
 
 PUMP_STATUS_MAP: dict[int, str] = {0: "off", 1: "low", 2: "high"}

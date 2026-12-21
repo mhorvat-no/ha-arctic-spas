@@ -91,3 +91,13 @@ async def test_ozone_binary_sensor_from_live_and_settings(hass, enable_custom_in
     ozone = hass.states.get("binary_sensor.tub_ozone_generator")
     assert ozone is not None
     assert ozone.state == "on"
+
+
+async def test_ph_level_and_shots_sensors_from_live_and_settings(hass, enable_custom_integrations):
+    await _setup_spa(hass, {"cfgSB": True}, {"ph_level": 4, "ph_shots": 2})
+    ph_level = hass.states.get("sensor.tub_spaboy_ph_level_raw")
+    ph_shots = hass.states.get("sensor.tub_spaboy_ph_shots")
+    assert ph_level is not None
+    assert ph_shots is not None
+    assert ph_level.state == "4"
+    assert ph_shots.state == "2"

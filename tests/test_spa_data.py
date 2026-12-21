@@ -141,12 +141,21 @@ def test_normalise_native_live_does_not_set_errors(native_live_payload):
 
 
 def test_normalise_native_live_spaboy_inline():
-    payload = {"sbpH": 767, "sbORP": 650, "sbpHind": 2, "sbORPind": 0}
+    payload = {
+        "sbpH": 767,
+        "sbORP": 650,
+        "sbpHind": 2,
+        "sbORPind": 0,
+        "ph_level": 4,
+        "ph_shots": 2,
+    }
     result = normalise_native_live(payload)
     assert result["ph"] == 7.67
     assert result["orp"] == 650
     assert result["ph_status"] == "ok"
     assert result["orp_status"] == "low"
+    assert result["ph_level"] == 4
+    assert result["ph_shots"] == 2
 
 
 def test_normalise_native_live_missing_keys_not_in_output():
