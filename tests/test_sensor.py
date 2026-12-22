@@ -101,3 +101,17 @@ async def test_ph_level_and_shots_sensors_from_live_and_settings(hass, enable_cu
     assert ph_shots is not None
     assert ph_level.state == "4"
     assert ph_shots.state == "2"
+
+
+async def test_spaboy_producing_binary_sensor_from_live(hass, enable_custom_integrations):
+    await _setup_spa(hass, {"cfgSB": True}, {"sbProducing": True})
+    producing = hass.states.get("binary_sensor.tub_spaboy_producing")
+    assert producing is not None
+    assert producing.state == "on"
+
+
+async def test_spaboy_connected_binary_sensor_from_live(hass, enable_custom_integrations):
+    await _setup_spa(hass, {"cfgSB": True}, {"SBConnected": True})
+    connected = hass.states.get("binary_sensor.tub_spaboy_connected")
+    assert connected is not None
+    assert connected.state == "on"

@@ -142,6 +142,8 @@ def test_normalise_native_live_does_not_set_errors(native_live_payload):
 
 def test_normalise_native_live_spaboy_inline():
     payload = {
+        "SBConnected": True,
+        "sbProducing": True,
         "sbpH": 767,
         "sbORP": 650,
         "sbpHind": 2,
@@ -154,6 +156,8 @@ def test_normalise_native_live_spaboy_inline():
     assert result["orp"] == 650
     assert result["ph_status"] == "ok"
     assert result["orp_status"] == "low"
+    assert result["spaboy_connected"] is True
+    assert result["spaboy_producing"] is True
     assert result["ph_level"] == 4
     assert result["ph_shots"] == 2
 

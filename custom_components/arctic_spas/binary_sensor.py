@@ -33,6 +33,9 @@ async def async_setup_entry(
         entities.append(ArcticSpaExhaustSensor(coordinator, entry))
     if caps.has_economy:
         entities.append(ArcticSpaEconomySensor(coordinator, entry))
+    if caps.spaboy:
+        entities.append(ArcticSpaSpaBoyConnectedSensor(coordinator, entry))
+        entities.append(ArcticSpaSpaBoyProducingSensor(coordinator, entry))
     if caps.has_spaboy_diagnostics:
         entities.append(ArcticSpaOnzenSanitizingSensor(coordinator, entry))
         entities.append(ArcticSpaOnzenPumpSensor(coordinator, entry))
@@ -135,6 +138,42 @@ class ArcticSpaEconomySensor(CoordinatorEntity[ArcticSpaCoordinator], BinarySens
     @property
     def is_on(self) -> bool:
         return bool((self.coordinator.data or {}).get("economy"))
+
+
+class ArcticSpaSpaBoyConnectedSensor(CoordinatorEntity[ArcticSpaCoordinator], BinarySensorEntity):
+    """On when SpaBoy controller is connected."""
+
+    _attr_has_entity_name = True
+    _attr_name = "SpaBoy Connected"
+    _attr_icon = "mdi:lan-connect"
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, coordinator: ArcticSpaCoordinator, entry: ConfigEntry) -> None:
+        super().__init__(coordinator)
+        self._attr_unique_id = f"{entry.entry_id}_spaboy_connected"
+        self._attr_device_info = device_info(entry, coordinator.capabilities)
+
+    @property
+    def is_on(self) -> bool:
+        return bool((self.coordinator.data or {}).get("spaboy_connected"))
+
+
+class ArcticSpaSpaBoyProducingSensor(CoordinatorEntity[ArcticSpaCoordinator], BinarySensorEntity):
+    """On when SpaBoy is actively producing sanitizer."""
+
+    _attr_has_entity_name = True
+    _attr_name = "SpaBoy Producing"
+    _attr_icon = "mdi:flask"
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, coordinator: ArcticSpaCoordinator, entry: ConfigEntry) -> None:
+        super().__init__(coordinator)
+        self._attr_unique_id = f"{entry.entry_id}_spaboy_producing"
+        self._attr_device_info = device_info(entry, coordinator.capabilities)
+
+    @property
+    def is_on(self) -> bool:
+        return bool((self.coordinator.data or {}).get("spaboy_producing"))
 
 
 class ArcticSpaOnzenSanitizingSensor(CoordinatorEntity[ArcticSpaCoordinator], BinarySensorEntity):
