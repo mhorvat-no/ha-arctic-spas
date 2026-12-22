@@ -9,7 +9,8 @@ Canonical state dict key reference:
   temperatureF, setpointF, pump1-5, blower1-2, lights, easymode, filter_status,
   filter_on, power_w, current_adc, heater1_state, heater2_state, exhaust, ozone,
   heater_outlet_temp_f, economy, fogger, sds, yess, ph, orp, ph_status,
-  orp_status, ph_level, ph_shots, filtration_frequency, filtration_duration, spaboy_orp_high,
+  orp_status, spaboy_connected, spaboy_producing, ph_level, ph_shots,
+  filtration_frequency, filtration_duration, spaboy_orp_high,
   spaboy_orp_low, spaboy_ph_high, spaboy_ph_low, errors, connected,
   data_timestamp
 """
@@ -52,6 +53,8 @@ NATIVE_LIVE_KEY_MAP: dict[str, str] = {
     "SDS": "sds",
     "Yess": "yess",
     "Oz": "ozone",
+    "SBConnected": "spaboy_connected",
+    "sbProducing": "spaboy_producing",
     "ph_level": "ph_level",
     "ph_shots": "ph_shots",
 }
@@ -121,7 +124,18 @@ def normalise_native_live(payload: dict[str, Any]) -> dict[str, Any]:
         elif canonical_key in ("heater1_state", "heater2_state"):
             if isinstance(value, int):
                 value = HEATER_STATUS_MAP.get(value, "idle")
-        elif canonical_key in ("lights", "easymode", "economy", "exhaust", "fogger", "sds", "yess", "ozone"):
+        elif canonical_key in (
+            "lights",
+            "easymode",
+            "economy",
+            "exhaust",
+            "fogger",
+            "sds",
+            "yess",
+            "ozone",
+            "spaboy_connected",
+            "spaboy_producing",
+        ):
             value = bool(value)
         elif canonical_key in ("blower1", "blower2"):
             value = int(bool(value))
